@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanagi | Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+/* 1. COLORS AND FONT - volleyball colors: ocean blue + sunny yellow.
+      Change these and the whole site changes. */
+:root {
+  --blue: #1B3A8C;        /* main color */
+  --deep: #0F2260;        /* darker blue for the homepage */
+  --sky: #E3EDFF;         /* light blue backgrounds */
+  --sun: #FFC93C;         /* yellow accent for buttons */
+  --paper: #F8FAFF;       /* page background */
+  --ink: #131A2E;         /* text color */
+  --font: "Bricolage Grotesque", Arial, sans-serif;
+}
+
+/* 2. BASIC RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.7; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+/* 3. TOP MENU (light and see-through) */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6vw; background: rgba(248, 250, 255, 0.85);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #D5E1FA; color: var(--blue);
+}
+.logo { font-weight: 800; text-decoration: none; font-size: 1.25rem; }
+#menu a { margin-left: 24px; text-decoration: none; font-weight: 600; padding-bottom: 2px; border-bottom: 3px solid transparent; }
+#menu a:hover { border-bottom-color: var(--sun); }
+#menu-button { display: none; background: var(--blue); border: none; color: white; padding: 6px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* 4. HOMEPAGE */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 110px 6vw 70px; color: white;
+  background: radial-gradient(circle at 85% 20%, #3159C9 0%, var(--blue) 40%, var(--deep) 100%);
+}
+.hello { font-size: 1.2rem; color: var(--sun); font-weight: 600; }
+.hero h1 { font-size: clamp(3.5rem, 15vw, 9rem); font-weight: 800; line-height: 1; margin: 8px 0 20px; letter-spacing: -0.02em; }
+.typing-line { font-size: clamp(1.2rem, 4vw, 2rem); margin-bottom: 36px; min-height: 2.4rem; }
+.cursor { color: var(--sun); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-ball {
+  position: absolute; right: -4vw; bottom: -6vw; z-index: 0;
+  font-size: clamp(10rem, 32vw, 24rem); line-height: 1; opacity: 0.18;
+}
+.hero > *:not(.hero-ball) { position: relative; z-index: 1; }
+.button {
+  display: inline-block; width: fit-content; background: var(--sun); color: var(--ink);
+  padding: 13px 30px; border: none; border-radius: 999px; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 201, 60, 0.4); }
+
+/* 5. SECTIONS */
+.section { padding: 100px 6vw; max-width: 900px; margin: 0 auto; }
+.section.alt { max-width: none; background: var(--sky); }
+.section.alt > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+h2 { font-size: clamp(2rem, 6vw, 2.8rem); color: var(--blue); margin-bottom: 22px; line-height: 1.1; }
+h2::after { content: ""; display: block; width: 56px; height: 6px; background: var(--sun); border-radius: 999px; margin-top: 12px; }
+.section p { margin-bottom: 14px; max-width: 65ch; font-size: 1.08rem; }
+
+/* 6. HOBBY CARDS */
+.hobby-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 34px; }
+.hobby-list li {
+  background: white; border-radius: 22px; padding: 26px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 6px 24px rgba(27, 58, 140, 0.10);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hobby-list li:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(27, 58, 140, 0.18); }
+.emoji { font-size: 2rem; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 18px; background: var(--sky); }
+.hobby-list li:nth-child(2) .emoji { background: #FFF0C2; }
+.hobby-list li:nth-child(3) .emoji { background: #E7E1FF; }
+.hobby-list li:nth-child(4) .emoji { background: #D5F5EA; }
+.hobby-list h3 { font-size: 1.25rem; color: var(--blue); }
+.hobby-list p { margin: 0; font-size: 1rem; }
+
+/* 7. CONTACT FORM */
+form { display: grid; gap: 8px; margin-top: 24px; max-width: 520px; background: white; padding: 28px; border-radius: 22px; box-shadow: 0 6px 24px rgba(27, 58, 140, 0.10); }
+label { font-weight: 600; margin-top: 8px; color: var(--blue); }
+input, textarea { font: inherit; padding: 12px 14px; border: 2px solid #D5E1FA; border-radius: 12px; background: var(--paper); }
+input:focus, textarea:focus { border-color: var(--blue); outline: none; background: white; }
+form .button { margin-top: 16px; background: var(--blue); color: white; }
+form .button:hover { box-shadow: 0 8px 20px rgba(27, 58, 140, 0.35); }
+#form-note { color: var(--blue); font-weight: 600; }
+
+footer { text-align: center; padding: 32px; background: var(--deep); color: #B9C6EA; }
+
+/* 8. PHONE SCREENS */
+@media (max-width: 640px) {
+  #menu-button { display: block; }
+  #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); padding: 10px 6vw 20px; border-bottom: 1px solid #D5E1FA; }
+  #menu.open { display: block; }
+  #menu a { display: block; margin: 14px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  html { scroll-behavior: auto; }
+  .button, .hobby-list li { transition: none; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- TOP MENU -->
+  <header class="topbar">
+    <a href="#home" class="logo">Yanagi</a>
+    <button id="menu-button" aria-label="Open menu">Menu</button>
+    <nav id="menu">
+      <a href="#about">About me</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HOMEPAGE -->
+  <section id="home" class="hero">
+    <p class="hello">Hello, I am</p>
+    <h1>Yanagi</h1>
+    <p class="typing-line">I am <span id="typing"></span><span class="cursor">|</span></p>
+    <a href="#contact" class="button">Say hello</a>
+    <div class="hero-ball" aria-hidden="true">🏐</div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about" class="section">
+    <h2>About me</h2>
+    <p>Hi, I am Yanagi. I am a student who loves volleyball, drawing and reading novels.</p>
+    <p>I am new to coding, and this website is my first project. I am excited to learn more every day.</p>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies" class="section alt">
+    <h2>My hobbies</h2>
+    <ul class="hobby-list">
+      <li><span class="emoji">🏐</span><div><h3>Volleyball</h3><p>I love the teamwork, the fast rallies and the feeling of a perfect spike.</p></div></li>
+      <li><span class="emoji">🎨</span><div><h3>Drawing</h3><p>I like to draw and turn my ideas into pictures.</p></div></li>
+      <li><span class="emoji">📚</span><div><h3>Reading novels</h3><p>I enjoy getting lost in a good story.</p></div></li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contact me</h2>
+    <p>Send me a message. I would love to hear from you.</p>
+    <form id="contact-form">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" required>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit" class="button">Send message</button>
+      <p id="form-note" role="status"></p>
+    </form>
+  </section>
+
+  <footer>© <span id="year"></span> Yanagi. Made with HTML, CSS and JavaScript.</footer>
+
+  <script>
+// 1. TYPING EFFECT on the homepage
+// Change these phrases to anything you like.
+const phrases = ["a volleyball lover.", "a beginner coder.", "a curious learner.", "building my first website."];
+const typingSpot = document.getElementById("typing");
+let phraseNumber = 0;
+let letterNumber = 0;
+let deleting = false;
+
+function type() {
+  const phrase = phrases[phraseNumber];
+  typingSpot.textContent = phrase.slice(0, letterNumber);
+
+  if (!deleting && letterNumber < phrase.length) {
+    letterNumber++;
+    setTimeout(type, 90);
+  } else if (!deleting) {
+    deleting = true;
+    setTimeout(type, 1500);       // wait before deleting
+  } else if (letterNumber > 0) {
+    letterNumber--;
+    setTimeout(type, 45);
+  } else {
+    deleting = false;
+    phraseNumber = (phraseNumber + 1) % phrases.length;
+    setTimeout(type, 400);
+  }
+}
+type();
+
+// 2. MENU BUTTON for phones
+const menu = document.getElementById("menu");
+document.getElementById("menu-button").addEventListener("click", function () {
+  menu.classList.toggle("open");
+});
+menu.addEventListener("click", function () {
+  menu.classList.remove("open");  // close menu after choosing a link
+});
+
+// 3. CONTACT FORM - sends the message to your email using FormSubmit
+// Put YOUR email address between the quotes:
+const MY_EMAIL = "mohammedalvan631@gmail.com";
+
+const form = document.getElementById("contact-form");
+const note = document.getElementById("form-note");
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();         // stop the page from reloading
+  note.textContent = "Sending...";
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    message: document.getElementById("message").value,
+    _subject: "New message from my website"
+  };
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/" + MY_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (response.ok) {
+      note.textContent = "Thank you, " + data.name + "! Your message was sent.";
+      form.reset();
+    } else {
+      note.textContent = "Sorry, it did not send. Please try again.";
+    }
+  } catch (error) {
+    note.textContent = "Sorry, it did not send. Check your internet and try again.";
+  }
+});
+
+// 4. FOOTER YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
